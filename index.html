@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuenta regresiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(180deg,#0b1020,#1a2240);color:#fff;display:flex;justify-content:center;align-items:center;height:100vh}
+.card{width:min(92vw,420px);padding:28px;border-radius:22px;background:rgba(255,255,255,.08);backdrop-filter:blur(14px);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#cd{font-size:2.3rem;font-weight:600;margin:18px 0}
+.small{opacity:.8}
+</style></head><body><div class="card"><div style="font-size:48px">✨</div><h2>Está casi listo</h2><p>La sorpresa se desbloqueará automáticamente.</p><div id="cd">--:--:--</div><p class="small">18 de julio · 00:00 (Perú)</p></div>
+<script>
+const target=new Date('2026-07-18T00:00:00-05:00').getTime();
+const url='https://tzxcjkaeklpw.my.canva.site/';
+function tick(){
+ const now=Date.now(),d=target-now;
+ if(d<=0){location.replace(url);return;}
+ const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+ document.getElementById('cd').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+tick();setInterval(tick,1000);
+</script></body></html>
